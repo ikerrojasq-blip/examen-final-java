@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class AnalizadorCifras {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Ingrese un entero positivo: ");
+        int n = scanner.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Error: El número debe ser un entero positivo.");
+        } else {
+            int pares = 0;
+            int impares = 0;
+            int mayorCifra = 0;
+            int numeroActual = n;
+
+            while (numeroActual > 0) {
+                int digito = numeroActual % 10;
+
+                if (digito % 2 == 0) {
+                    pares++;
+                } else {
+                    impares++;
+                }
+
+                if (digito > mayorCifra) {
+                    mayorCifra = digito;
+                }
+
+                numeroActual = numeroActual / 10;
+            }
+
+            System.out.println("Dígitos pares: " + pares + " | Dígitos impares: " + impares + " | Dígito mayor: " + mayorCifra);
+        }
+
+        scanner.close();
+    }
+}
